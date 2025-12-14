@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muay Thai Performance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d32f2f;
+            --secondary-color: #212121;
+            --accent-color: #ff9800;
+            --light-color: #f5f5f5;
+            --success-color: #4caf50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Content */
+        .page-content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* Cards & Stats */
+        .stats-container,
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card,
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover,
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3,
+        .feature-card h3 {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .stat-card .value span {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .stat-card.training {
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .stat-card.streak {
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .stat-card.calories {
+            border-left: 5px solid var(--success-color);
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-secondary {
+            background-color: #666;
+        }
+
+        .btn-secondary:hover {
+            background-color: #555;
+        }
+
+        /* Training Log */
+        .training-log {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .log-item:last-child {
+            border-bottom: none;
+        }
+
+        .log-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .log-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .log-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .log-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .log-stat {
+            text-align: center;
+        }
+
+        .log-stat .value {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .log-stat .label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Techniques Grid */
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .technique-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .technique-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .technique-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .technique-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .technique-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Chart */
+        .progress-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .chart-placeholder {
+            height: 100%;
+            background: linear-gradient(135deg, #f5f5f5 25%, #e0e0e0 25%, #e0e0e0 50%, #f5f5f5 50%, #f5f5f5 75%, #e0e0e0 75%, #e0e0e0);
+            background-size: 20px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: 600;
+        }
+
+        /* Profile Section */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #666;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-rank {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .profile-details {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            width: 200px;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Policy Pages */
+        .policy-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .policy-content h2 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .policy-content h3 {
+            color: #555;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        .policy-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .policy-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .footer-links a {
+                margin: 0 0.75rem;
+            }
+        }
+
+        /* Page-specific styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" data-page="dashboard">
+                <i class="fas fa-fist-raised"></i>
+                Muay <span>Thai</span> Tracker
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="training">Training</a></li>
+                    <li><a href="#" class="nav-link" data-page="techniques">Techniques</a></li>
+                    <li><a href="#" class="nav-link" data-page="progress">Progress</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="page-content container">
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard">
+            <div class="page-header">
+                <h1>Performance Dashboard</h1>
+                <p class="page-description">Track your Muay Thai training, monitor progress, and achieve your fitness goals.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card training">
+                    <h3>This Week's Training</h3>
+                    <div class="value" id="weekSessions">4 <span>sessions</span></div>
+                    <p id="weekDuration">Total: 6 hours 30 minutes</p>
+                </div>
+                <div class="stat-card streak">
+                    <h3>Current Streak</h3>
+                    <div class="value" id="streakDays">12 <span>days</span></div>
+                    <p id="streakRecord">Personal best: 21 days</p>
+                </div>
+                <div class="stat-card calories">
+                    <h3>Calories Burned</h3>
+                    <div class="value" id="weekCalories">3,450 <span>kcal</span></div>
+                    <p>This week total</p>
+                </div>
+            </div>
+
+            <!-- Recent Training -->
+            <div class="training-log">
+                <div class="section-header">
+                    <h2>Recent Training Sessions</h2>
+                    <button class="btn" id="startTrainingBtn">
+                        <i class="fas fa-plus"></i> Add Training
+                    </button>
+                </div>
+                <div id="recentTraining">
+                    <!-- Training sessions loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Upcoming Goals -->
+            <div class="cards-container">
+                <div class="feature-card">
+                    <h3>Next Goal</h3>
+                    <h4>Master Roundhouse Kick</h4>
+                    <p>Complete 1000 repetitions this month</p>
+                    <div class="progress-bar" style="margin-top: 1rem; height: 10px; background-color: #eee; border-radius: 5px;">
+                        <div style="width: 65%; height: 100%; background-color: var(--primary-color); border-radius: 5px;"></div>
+                    </div>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">650/1000 reps (65%)</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Weekly Target</h3>
+                    <h4>5 Training Sessions</h4>
+                    <p>Aim for 5 sessions this week</p>
+                    <div class="progress-bar" style="margin-top: 1rem; height: 10px; background-color: #eee; border-radius: 5px;">
+                        <div style="width: 80%; height: 100%; background-color: var(--success-color); border-radius: 5px;"></div>
+                    </div>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">4/5 sessions (80%)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training Page -->
+        <div class="page" id="training">
+            <div class="page-header">
+                <h1>Training Log</h1>
+                <p class="page-description">Log and track all your Muay Thai training sessions. Monitor your progress over time.</p>
+            </div>
+
+            <div class="section-header">
+                <h2>All Training Sessions</h2>
+                <button class="btn" id="addTrainingBtn">
+                    <i class="fas fa-plus"></i> Log New Session
+                </button>
+            </div>
+
+            <div class="training-log">
+                <div id="allTraining">
+                    <!-- All training sessions loaded dynamically -->
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Training Statistics</h2>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Sessions</h3>
+                    <div class="value" id="totalSessions">42</div>
+                    <p>All-time training count</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Duration</h3>
+                    <div class="value" id="avgDuration">48 <span>min</span></div>
+                    <p>Per training session</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Favorite Type</h3>
+                    <div class="value" style="font-size: 1.8rem;" id="favType">Pad Work</div>
+                    <p>Most frequent training</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Techniques Page -->
+        <div class="page" id="techniques">
+            <div class="page-header">
+                <h1>Muay Thai Techniques</h1>
+                <p class="page-description">Learn and practice essential Muay Thai techniques with detailed instructions and video tutorials.</p>
+            </div>
+
+            <div class="techniques-grid" id="techniquesGrid">
+                <!-- Techniques loaded dynamically -->
+            </div>
+
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Technique Statistics</h2>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Techniques Mastered</h3>
+                    <div class="value" id="masteredCount">8</div>
+                    <p>Out of 12 core techniques</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Practice Time</h3>
+                    <div class="value" id="techniqueTime">24 <span>hours</span></div>
+                    <p>Total technique practice</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Most Practiced</h3>
+                    <div class="value" style="font-size: 1.8rem;" id="mostPracticed">Jab</div>
+                    <p>Your top technique</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Page -->
+        <div class="page" id="progress">
+            <div class="page-header">
+                <h1>Progress Analytics</h1>
+                <p class="page-description">Visualize your training progress, track improvements, and set new personal records.</p>
+            </div>
+
+            <div class="progress-section">
+                <div class="section-header">
+                    <h2>Training Frequency</h2>
+                    <select class="form-control" style="width: 200px;" id="progressPeriod">
+                        <option value="week">Last Week</option>
+                        <option value="month" selected>Last Month</option>
+                        <option value="quarter">Last 3 Months</option>
+                        <option value="year">Last Year</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="frequencyChart">
+                        Training Frequency Chart (Interactive in production)
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="section-header">
+                    <h2>Performance Metrics</h2>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder" id="metricsChart">
+                        Performance Metrics Chart (Interactive in production)
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Personal Records</h2>
+            </div>
+
+            <div class="cards-container">
+                <div class="feature-card">
+                    <h3>Longest Training</h3>
+                    <h4>120 minutes</h4>
+                    <p>Advanced sparring session on March 15</p>
+                    <div class="record-badge" style="margin-top: 1rem; display: inline-block; background-color: var(--accent-color); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">
+                        <i class="fas fa-trophy"></i> Personal Best
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>Highest Calorie Burn</h3>
+                    <h4>850 kcal</h4>
+                    <p>Intense bag work on February 28</p>
+                    <div class="record-badge" style="margin-top: 1rem; display: inline-block; background-color: var(--accent-color); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">
+                        <i class="fas fa-trophy"></i> Personal Best
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <h3>Longest Streak</h3>
+                    <h4>21 days</h4>
+                    <p>Consistent training in January</p>
+                    <div class="record-badge" style="margin-top: 1rem; display: inline-block; background-color: var(--accent-color); color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">
+                        <i class="fas fa-trophy"></i> Personal Best
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profile">
+            <div class="page-header">
+                <h1>My Profile</h1>
+                <p class="page-description">Manage your account, update preferences, and view your personal information.</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-name" id="profileName">Alex Morgan</div>
+                    <div class="profile-rank" id="profileRank">Intermediate Nak Muay</div>
+                    <p style="color: #666; margin-bottom: 1.5rem;">Training since January 2022</p>
+                    <button class="btn" id="editProfileBtn" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-secondary" id="changeAvatarBtn" style="width: 100%;">
+                        <i class="fas fa-camera"></i> Change Avatar
+                    </button>
+                </div>
+
+                <div class="profile-details">
+                    <h2 style="margin-bottom: 1.5rem;">Account Details</h2>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value" id="profileEmail">alex.morgan@example.com</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Member Since</div>
+                        <div class="detail-value">January 15, 2022</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Training Level</div>
+                        <div class="detail-value">Intermediate (6-12 months experience)</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Primary Goal</div>
+                        <div class="detail-value">Improve striking combinations</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Weekly Target</div>
+                        <div class="detail-value">5 training sessions</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Notifications</div>
+                        <div class="detail-value">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" checked> Training reminders
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                                <input type="checkbox" checked> Progress reports
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem;">Account Settings</h3>
+                        <button class="btn btn-secondary" id="changePasswordBtn" style="margin-right: 1rem;">
+                            <i class="fas fa-key"></i> Change Password
+                        </button>
+                        <button class="btn btn-secondary" id="notificationSettingsBtn">
+                            <i class="fas fa-bell"></i> Notification Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Page -->
+        <div class="page" id="privacy">
+            <div class="page-header">
+                <h1>Privacy Policy</h1>
+                <p class="page-description">Last updated: March 15, 2023</p>
+            </div>
+
+            <div class="policy-content">
+                <h2>1. Information We Collect</h2>
+                <p>We collect information you provide directly to us when you use the Muay Thai Tracker application. This includes:</p>
+                <ul>
+                    <li>Account information (name, email address)</li>
+                    <li>Training data (session duration, techniques practiced, calories burned)</li>
+                    <li>Progress metrics and personal records</li>
+                    <li>Device information and usage data</li>
+                </ul>
+
+                <h2>2. How We Use Your Information</h2>
+                <p>We use the collected information to:</p>
+                <ul>
+                    <li>Provide and improve the Muay Thai Tracker service</li>
+                    <li>Personalize your training experience</li>
+                    <li>Track and visualize your progress over time</li>
+                    <li>Send you training reminders and progress reports</li>
+                    <li>Communicate with you about updates and new features</li>
+                </ul>
+
+                <h2>3. Data Security</h2>
+                <p>We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+
+                <h2>4. Your Rights</h2>
+                <p>You have the right to access, correct, or delete your personal data. You can manage your data directly through the application settings or by contacting us.</p>
+
+                <h2>5. Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us at privacy@muaythaitracker.com.</p>
+            </div>
+        </div>
+
+        <!-- Terms of Service Page -->
+        <div class="page" id="terms">
+            <div class="page-header">
+                <h1>Terms of Service</h1>
+                <p class="page-description">Please read these terms carefully before using Muay Thai Tracker.</p>
+            </div>
+
+            <div class="policy-content">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing and using the Muay Thai Tracker application, you accept and agree to be bound by these Terms of Service.</p>
+
+                <h2>2. Use of Service</h2>
+                <p>You agree to use the Muay Thai Tracker for lawful purposes only. You are responsible for maintaining the confidentiality of your account and password.</p>
+
+                <h2>3. Training Disclaimer</h2>
+                <p>Muay Thai Tracker provides training tracking and guidance only. You are responsible for consulting with a healthcare professional before beginning any exercise program. Train at your own risk.</p>
+
+                <h2>4. Intellectual Property</h2>
+                <p>All content, features, and functionality of the Muay Thai Tracker application are owned by us and are protected by international copyright, trademark, and other intellectual property laws.</p>
+
+                <h2>5. Termination</h2>
+                <p>We may terminate or suspend your account immediately, without prior notice, for conduct that we believe violates these Terms of Service or is harmful to other users.</p>
+
+                <h2>6. Limitation of Liability</h2>
+                <p>Muay Thai Tracker shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service.</p>
+
+                <h2>7. Changes to Terms</h2>
+                <p>We reserve the right to modify these terms at any time. We will notify users of any changes by updating the date at the top of these Terms of Service.</p>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page" id="contact">
+            <div class="page-header">
+                <h1>Contact Us</h1>
+                <p class="page-description">Get in touch with our team for support, feedback, or partnership inquiries.</p>
+            </div>
+
+            <div class="cards-container">
+                <div class="contact-form">
+                    <h2 style="margin-bottom: 1.5rem;">Send us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <select class="form-control" id="contactSubject" required>
+                                <option value="">Select a subject</option>
+                                <option value="support">Technical Support</option>
+                                <option value="feedback">Feature Feedback</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" placeholder="Enter your message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h2 style="margin-bottom: 1.5rem;">Contact Information</h2>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>support@muaythaitracker.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Training Street<br>Fitness City, FT 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Support Hours</h3>
+                            <p>Monday - Friday: 9 AM - 6 PM<br>Saturday: 10 AM - 4 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Training Modal -->
+    <div class="modal" id="trainingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Log Training Session</h2>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="trainingForm">
+                <div class="form-group">
+                    <label for="trainingType">Training Type</label>
+                    <select class="form-control" id="trainingType" required>
+                        <option value="">Select type</option>
+                        <option value="padwork">Pad Work</option>
+                        <option value="bagwork">Bag Work</option>
+                        <option value="sparring">Sparring</option>
+                        <option value="conditioning">Conditioning</option>
+                        <option value="technique">Technique Drills</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trainingDuration">Duration (minutes)</label>
+                    <input type="number" class="form-control" id="trainingDuration" value="45" min="5" max="180" required>
+                </div>
+                <div class="form-group">
+                    <label for="trainingDate">Date</label>
+                    <input type="date" class="form-control" id="trainingDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="trainingFocus">Focus Area</label>
+                    <select class="form-control" id="trainingFocus" required>
+                        <option value="">Select focus</option>
+                        <option value="striking">Striking</option>
+                        <option value="clinching">Clinching</option>
+                        <option value="defense">Defense</option>
+                        <option value="combinations">Combinations</option>
+                        <option value="endurance">Endurance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Techniques Practiced</label>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="jab"> Jab
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="cross"> Cross
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="hook"> Hook
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="kick"> Round Kick
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="knee"> Knee Strike
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="technique" value="elbow"> Elbow Strike
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="trainingNotes">Notes (Optional)</label>
+                    <textarea class="form-control" id="trainingNotes" rows="3" placeholder="Any additional notes about this session..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-save"></i> Save Training Session
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-fist-raised"></i> Muay Thai Tracker
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link" data-page="privacy">Privacy Policy</a>
+                <a href="#" class="footer-link" data-page="terms">Terms of Service</a>
+                <a href="#" class="footer-link" data-page="contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Data
+        const trainingData = [
+            {
+                id: 1,
+                type: 'Pad Work',
+                duration: 45,
+                date: '2023-10-15',
+                focus: 'Striking',
+                techniques: ['Jab', 'Cross', 'Hook'],
+                calories: 420,
+                notes: 'Focused on jab-cross-hook combinations'
+            },
+            {
+                id: 2,
+                type: 'Bag Work',
+                duration: 30,
+                date: '2023-10-14',
+                focus: 'Endurance',
+                techniques: ['Round Kick', 'Knee Strike'],
+                calories: 380,
+                notes: 'High intensity interval training'
+            },
+            {
+                id: 3,
+                type: 'Sparring',
+                duration: 60,
+                date: '2023-10-12',
+                focus: 'Defense',
+                techniques: ['Elbow Strike', 'Clinching'],
+                calories: 550,
+                notes: 'Light technical sparring with partner'
+            },
+            {
+                id: 4,
+                type: 'Conditioning',
+                duration: 40,
+                date: '2023-10-10',
+                focus: 'Endurance',
+                techniques: [],
+                calories: 320,
+                notes: 'Strength and conditioning circuit'
+            },
+            {
+                id: 5,
+                type: 'Technique Drills',
+                duration: 35,
+                date: '2023-10-08',
+                focus: 'Combinations',
+                techniques: ['Jab', 'Cross', 'Hook', 'Round Kick'],
+                calories: 280,
+                notes: 'Practiced basic combinations'
+            }
+        ];
+
+        const techniquesData = [
+            { id: 1, name: 'Jab', icon: 'fas fa-hand-rock', description: 'Quick straight punch with the lead hand', mastered: true, practiceTime: 5.2 },
+            { id: 2, name: 'Cross', icon: 'fas fa-fist-raised', description: 'Power straight punch with the rear hand', mastered: true, practiceTime: 4.8 },
+            { id: 3, name: 'Hook', icon: 'fas fa-hand-back-fist', description: 'Circular punch to the side of the head', mastered: true, practiceTime: 4.5 },
+            { id: 4, name: 'Uppercut', icon: 'fas fa-hand-fist', description: 'Vertical rising punch to the chin', mastered: false, practiceTime: 2.1 },
+            { id: 5, name: 'Round Kick', icon: 'fas fa-shoe-prints', description: 'Circular kick using the shin', mastered: true, practiceTime: 6.3 },
+            { id: 6, name: 'Teep Kick', icon: 'fas fa-football-ball', description: 'Front push kick for distance control', mastered: true, practiceTime: 3.7 },
+            { id: 7, name: 'Knee Strike', icon: 'fas fa-bone', description: 'Close-range knee attack', mastered: true, practiceTime: 3.2 },
+            { id: 8, name: 'Elbow Strike', icon: 'fas fa-hand-point-up', description: 'Close-range elbow attack', mastered: false, practiceTime: 1.8 },
+            { id: 9, name: 'Clinching', icon: 'fas fa-people-arrows', description: 'Grappling at close range', mastered: false, practiceTime: 1.5 },
+            { id: 10, name: 'Blocking', icon: 'fas fa-shield-alt', description: 'Defensive techniques', mastered: true, practiceTime: 3.0 },
+            { id: 11, name: 'Footwork', icon: 'fas fa-walking', description: 'Movement and positioning', mastered: true, practiceTime: 4.2 },
+            { id: 12, name: 'Combinations', icon: 'fas fa-random', description: 'Linking multiple techniques', mastered: false, practiceTime: 2.5 }
+        ];
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const footerLinks = document.querySelectorAll('.footer-link');
+        const logo = document.querySelector('.logo');
+        
+        // Modal Elements
+        const trainingModal = document.getElementById('trainingModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const trainingForm = document.getElementById('trainingForm');
+        const startTrainingBtn = document.getElementById('startTrainingBtn');
+        const addTrainingBtn = document.getElementById('addTrainingBtn');
+        
+        // Initialize the app
+        function initApp() {
+            // Set current date for training form
+            document.getElementById('trainingDate').valueAsDate = new Date();
+            
+            // Load dashboard data
+            loadDashboardData();
+            loadTrainingPage();
+            loadTechniquesPage();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize navigation
+            showPage('dashboard');
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                    setActiveNav(link);
+                    if (window.innerWidth <= 768) {
+                        mainNav.classList.remove('active');
+                    }
+                });
+            });
+
+            // Footer links
+            footerLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                    setActiveNavByPage(pageId);
+                });
+            });
+
+            // Logo click
+            logo.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('dashboard');
+                setActiveNavByPage('dashboard');
+            });
+
+            // Training modal
+            startTrainingBtn.addEventListener('click', () => {
+                trainingModal.classList.add('active');
+            });
+
+            addTrainingBtn.addEventListener('click', () => {
+                trainingModal.classList.add('active');
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            // Close modal when clicking outside
+            trainingModal.addEventListener('click', (e) => {
+                if (e.target === trainingModal) {
+                    closeModal();
+                }
+            });
+
+            // Training form submission
+            trainingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveTrainingSession();
+            });
+
+            // Contact form submission
+            document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitContactForm();
+            });
+
+            // Profile buttons
+            document.getElementById('editProfileBtn')?.addEventListener('click', () => {
+                alert('Edit profile functionality would open here in a full application.');
+            });
+
+            document.getElementById('changePasswordBtn')?.addEventListener('click', () => {
+                alert('Password change functionality would open here.');
+            });
+
+            // Progress period selector
+            document.getElementById('progressPeriod')?.addEventListener('change', (e) => {
+                updateProgressCharts(e.target.value);
+            });
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show requested page
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+            
+            // Update page title
+            const pageTitle = activePage?.querySelector('h1')?.textContent || 'Muay Thai Tracker';
+            document.title = `${pageTitle} - Muay Thai Performance Tracker`;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function setActiveNav(activeLink) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            activeLink.classList.add('active');
+        }
+
+        function setActiveNavByPage(pageId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Close modal
+        function closeModal() {
+            trainingModal.classList.remove('active');
+            trainingForm.reset();
+            document.getElementById('trainingDate').valueAsDate = new Date();
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Calculate weekly stats
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            
+            const weeklySessions = trainingData.filter(session => {
+                const sessionDate = new Date(session.date);
+                return sessionDate >= oneWeekAgo;
+            });
+            
+            const weeklyDuration = weeklySessions.reduce((total, session) => total + session.duration, 0);
+            const weeklyCalories = weeklySessions.reduce((total, session) => total + session.calories, 0);
+            
+            // Update dashboard stats
+            document.getElementById('weekSessions').innerHTML = `${weeklySessions.length} <span>sessions</span>`;
+            document.getElementById('weekDuration').textContent = `Total: ${Math.floor(weeklyDuration/60)} hours ${weeklyDuration%60} minutes`;
+            document.getElementById('weekCalories').textContent = `${weeklyCalories.toLocaleString()}`;
+            
+            // Load recent training
+            const recentTrainingDiv = document.getElementById('recentTraining');
+            recentTrainingDiv.innerHTML = '';
+            
+            weeklySessions.slice(0, 3).forEach(session => {
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-info">
+                        <h4>${session.type}</h4>
+                        <p>${formatDate(session.date)} • Focus: ${session.focus}</p>
+                        ${session.techniques.length > 0 ? `<p>Techniques: ${session.techniques.join(', ')}</p>` : ''}
+                    </div>
+                    <div class="log-stats">
+                        <div class="log-stat">
+                            <div class="value">${session.duration} min</div>
+                            <div class="label">Duration</div>
+                        </div>
+                        <div class="log-stat">
+                            <div class="value">${session.calories}</div>
+                            <div class="label">Calories</div>
+                        </div>
+                    </div>
+                `;
+                recentTrainingDiv.appendChild(logItem);
+            });
+            
+            if (weeklySessions.length === 0) {
+                recentTrainingDiv.innerHTML = '<p style="text-align: center; color: #888; padding: 2rem;">No training sessions this week. Start your first session!</p>';
+            }
+        }
+
+        // Load training page
+        function loadTrainingPage() {
+            const allTrainingDiv = document.getElementById('allTraining');
+            allTrainingDiv.innerHTML = '';
+            
+            if (trainingData.length === 0) {
+                allTrainingDiv.innerHTML = '<p style="text-align: center; color: #888; padding: 2rem;">No training sessions yet. Log your first session!</p>';
+                return;
+            }
+            
+            // Sort by date (newest first)
+            const sortedSessions = [...trainingData].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedSessions.forEach(session => {
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-info">
+                        <h4>${session.type}</h4>
+                        <p>${formatDate(session.date)} • Focus: ${session.focus}</p>
+                        ${session.techniques.length > 0 ? `<p>Techniques: ${session.techniques.join(', ')}</p>` : ''}
+                        ${session.notes ? `<p style="color: #666; font-style: italic;">${session.notes}</p>` : ''}
+                    </div>
+                    <div class="log-stats">
+                        <div class="log-stat">
+                            <div class="value">${session.duration} min</div>
+                            <div class="label">Duration</div>
+                        </div>
+                        <div class="log-stat">
+                            <div class="value">${session.calories}</div>
+                            <div class="label">Calories</div>
+                        </div>
+                    </div>
+                `;
+                allTrainingDiv.appendChild(logItem);
+            });
+            
+            // Update training statistics
+            const totalSessions = trainingData.length;
+            const avgDuration = Math.round(trainingData.reduce((sum, session) => sum + session.duration, 0) / totalSessions);
+            
+            // Find most frequent training type
+            const typeCounts = {};
+            trainingData.forEach(session => {
+                typeCounts[session.type] = (typeCounts[session.type] || 0) + 1;
+            });
+            const favType = Object.keys(typeCounts).reduce((a, b) => typeCounts[a] > typeCounts[b] ? a : b);
+            
+            document.getElementById('totalSessions').textContent = totalSessions;
+            document.getElementById('avgDuration').innerHTML = `${avgDuration} <span>min</span>`;
+            document.getElementById('favType').textContent = favType;
+        }
+
+        // Load techniques page
+        function loadTechniquesPage() {
+            const techniquesGrid = document.getElementById('techniquesGrid');
+            techniquesGrid.innerHTML = '';
+            
+            techniquesData.forEach(technique => {
+                const techniqueCard = document.createElement('div');
+                techniqueCard.className = 'technique-card';
+                techniqueCard.innerHTML = `
+                    <div class="technique-icon">
+                        <i class="${technique.icon}"></i>
+                    </div>
+                    <h3>${technique.name}</h3>
+                    <p>${technique.description}</p>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            <span>Status:</span>
+                            <span style="color: ${technique.mastered ? 'var(--success-color)' : '#ff9800'}; font-weight: 600;">
+                                ${technique.mastered ? 'Mastered' : 'Learning'}
+                            </span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                            <span>Practice:</span>
+                            <span>${technique.practiceTime}h</span>
+                        </div>
+                    </div>
+                `;
+                techniquesGrid.appendChild(techniqueCard);
+            });
+            
+            // Update technique statistics
+            const masteredCount = techniquesData.filter(t => t.mastered).length;
+            const totalPracticeTime = techniquesData.reduce((sum, t) => sum + t.practiceTime, 0);
+            
+            // Find most practiced technique
+            const mostPracticed = techniquesData.reduce((a, b) => a.practiceTime > b.practiceTime ? a : b);
+            
+            document.getElementById('masteredCount').textContent = masteredCount;
+            document.getElementById('techniqueTime').innerHTML = `${Math.round(totalPracticeTime)} <span>hours</span>`;
+            document.getElementById('mostPracticed').textContent = mostPracticed.name;
+        }
+
+        // Save training session
+        function saveTrainingSession() {
+            const typeSelect = document.getElementById('trainingType');
+            const typeText = typeSelect.options[typeSelect.selectedIndex].text;
+            
+            const duration = parseInt(document.getElementById('trainingDuration').value);
+            const date = document.getElementById('trainingDate').value;
+            
+            const focusSelect = document.getElementById('trainingFocus');
+            const focusText = focusSelect.options[focusSelect.selectedIndex].text;
+            
+            // Get selected techniques
+            const techniqueCheckboxes = document.querySelectorAll('input[name="technique"]:checked');
+            const selectedTechniques = Array.from(techniqueCheckboxes).map(cb => {
+                const label = cb.parentElement.textContent.trim();
+                return label;
+            });
+            
+            const notes = document.getElementById('trainingNotes').value;
+            
+            // Calculate calories (simplified formula)
+            const caloriesBurned = Math.round(duration * 7.5);
+            
+            // Create new session object
+            const newSession = {
+                id: trainingData.length + 1,
+                type: typeText,
+                duration: duration,
+                date: date,
+                focus: focusText,
+                techniques: selectedTechniques,
+                calories: caloriesBurned,
+                notes: notes
+            };
+            
+            // Add to data array (in a real app, this would go to a backend)
+            trainingData.unshift(newSession);
+            
+            // Update UI
+            loadDashboardData();
+            loadTrainingPage();
+            
+            // Close modal and show confirmation
+            closeModal();
+            alert(`Training session saved! You burned approximately ${caloriesBurned} calories.`);
+        }
+
+        // Submit contact form
+        function submitContactForm() {
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // In a real app, this would submit to a backend
+            console.log('Contact form submitted:', { name, email, subject, message });
+            
+            // Show success message
+            alert(`Thank you for your message, ${name}! We'll get back to you soon.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+
+        // Update progress charts
+        function updateProgressCharts(period) {
+            const frequencyChart = document.getElementById('frequencyChart');
+            const metricsChart = document.getElementById('metricsChart');
+            
+            // In a real app, this would fetch data and render charts
+            // For this demo, we'll just update the placeholder text
+            const periodText = period === 'week' ? 'Weekly' : 
+                             period === 'month' ? 'Monthly' : 
+                             period === 'quarter' ? 'Quarterly' : 'Yearly';
+            
+            frequencyChart.textContent = `${periodText} Training Frequency Chart`;
+            metricsChart.textContent = `${periodText} Performance Metrics Chart`;
+        }
+
+        // Helper function to format dates
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
